@@ -3,33 +3,31 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Research Civilization</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Research Civilization V2</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#08111f;color:#eaf2ff;font-family:Arial,sans-serif}
-header{padding:22px 16px;background:#101f35;border-bottom:1px solid #29415f}
-h1{margin:0;color:#7dd3fc;font-size:25px}
-header p{color:#a9bdd5}
-main{max-width:1000px;margin:auto;padding:16px}
-.panel{background:#122239;border:1px solid #29415f;border-radius:13px;padding:16px;margin:14px 0}
-h2{font-size:18px;color:#7dd3fc}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#1a304c;padding:14px;border-radius:10px}
-.stat strong{display:block;font-size:24px;color:#7dd3fc}
-.stat span{font-size:12px;color:#b6c8dc}
-button{background:#0284c7;color:white;border:0;border-radius:9px;padding:13px 18px;font-size:15px;font-weight:bold;margin:5px 4px 5px 0}
-.secondary{background:#334b68}
-button:disabled{opacity:.5}
-.agentgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.agent{background:#1a304c;padding:8px 3px;text-align:center;border-radius:6px;font-size:11px;color:#b8d5ed}
-.muted{color:#a9bdd5;line-height:1.5}
+body{margin:0;background:#07111f;color:#e8f1ff;font-family:Arial,sans-serif}
+header{padding:22px;background:#10243c;border-bottom:1px solid #34506e}
+h1{color:#7dd3fc;margin:0;font-size:25px}
+header p,.muted{color:#a9bdd5;line-height:1.5}
+main{max-width:1000px;margin:auto;padding:14px}
+.panel{background:#12243a;border:1px solid #2c4562;border-radius:13px;padding:16px;margin:14px 0}
+h2{color:#7dd3fc;font-size:19px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:#1b3450;padding:13px;border-radius:9px}
+.stat strong{display:block;color:#7dd3fc;font-size:23px;overflow-wrap:anywhere}
+.stat span{font-size:12px;color:#b8c9dc}
+button{border:0;border-radius:8px;background:#0284c7;color:white;padding:12px 16px;font-weight:bold;margin:5px 3px}
+.secondary{background:#38516e}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid #48617e;background:#0b1a2b;color:white;margin:8px 0}
+.agentgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.agent{background:#1b3450;border-radius:5px;padding:7px 2px;text-align:center;font-size:10px;color:#c4d9ee}
+.entry{background:#1b3450;border-left:4px solid #38bdf8;padding:12px;margin:9px 0;border-radius:6px;line-height:1.5}
+.entry small{color:#7dd3fc;font-weight:bold}
 #status{color:#86efac}
-#feed{max-height:450px;overflow:auto}
-.entry{padding:12px;margin:9px 0;background:#1a304c;border-left:4px solid #38bdf8;border-radius:7px}
-.entry small{color:#7dd3fc}
-.entry p{margin-bottom:0;line-height:1.5}
-footer{text-align:center;color:#8298b2;padding:25px;font-size:12px}
+.progress{height:9px;background:#29405b;border-radius:10px;overflow:hidden}
+#bar{height:100%;width:0;background:#38bdf8}
 @media(min-width:650px){
 .stats{grid-template-columns:repeat(4,1fr)}
 .agentgrid{grid-template-columns:repeat(10,1fr)}
@@ -40,89 +38,104 @@ footer{text-align:center;color:#8298b2;padding:25px;font-size:12px}
 
 <header>
 <h1>AI Research Civilization</h1>
-<p>One shared problem. 100 research agents. Evidence-based debate.</p>
+<p>V2.0 · 1,000 Virtual Agents · Collaborative Mathematical Research</p>
 </header>
 
 <main>
 
 <section class="panel">
-<h2>Shared Research Problem</h2>
-<h3>The Collatz Conjecture</h3>
+<h2>One Shared Research Problem</h2>
+<h3>Collatz Conjecture</h3>
 <p class="muted">
 For a positive integer n:
-If n is even, divide it by 2.
-If n is odd, calculate 3n + 1.
-Repeat the process.
+Even: n / 2.
+Odd: 3n + 1.
+Repeat until reaching 1.
 The conjecture says every positive integer eventually reaches 1.
 </p>
 <p class="muted">
-Our mission: investigate mathematical patterns, test examples,
-challenge claims and review evidence.
+All departments investigate this same problem using shared evidence.
+Finite computational experiments cannot prove the conjecture.
 </p>
 </section>
 
 <section class="panel">
-<h2>Research Dashboard</h2>
+<h2>Central Research Dashboard</h2>
 <div class="stats">
-<div class="stat"><strong id="agents">100</strong><span>Virtual agents</span></div>
+<div class="stat"><strong id="agents">1000</strong><span>Virtual agents</span></div>
 <div class="stat"><strong id="tested">0</strong><span>Numbers tested</span></div>
 <div class="stat"><strong id="longest">—</strong><span>Longest steps</span></div>
 <div class="stat"><strong id="peak">—</strong><span>Largest value</span></div>
 </div>
 <p id="status">Status: Waiting for research.</p>
-<button id="run">Run research</button>
-<button class="secondary" id="debate">Start debate</button>
-<button class="secondary" id="reset">Reset</button>
+<div class="progress"><div id="bar"></div></div>
+<br>
+<label for="limit">Starting numbers to test (maximum 100,000)</label>
+<input id="limit" type="number" min="100" max="100000" value="10000">
+<button id="run">Run experiment</button>
+<button id="debate" class="secondary">Start debate</button>
+<button id="reset" class="secondary">Reset</button>
 </section>
 
 <section class="panel">
-<h2>100 Virtual Research Agents</h2>
-<p class="muted">Ten specialist groups, ten agents per group.</p>
-<div class="agentgrid" id="agentgrid"></div>
+<h2>10 Research Departments</h2>
+<div id="departments"></div>
 </section>
 
 <section class="panel">
-<h2>Shared Evidence</h2>
-<div id="evidence" class="muted">No experiment has been run yet.</div>
+<h2>1,000 Virtual Research Agents</h2>
+<p class="muted">100 agents in each specialist department.</p>
+<div id="agentgrid" class="agentgrid"></div>
 </section>
 
 <section class="panel">
-<h2>Research Debate Room</h2>
-<p class="muted">Claims, objections, rebuttals and verification.</p>
-<div id="feed">
-<p class="muted">Run research to begin the debate.</p>
-</div>
+<h2>Shared Mathematical Evidence</h2>
+<div id="evidence" class="muted">Waiting for experiment.</div>
+</section>
+
+<section class="panel">
+<h2>Collaborative Debate Chamber</h2>
+<p class="muted">Claim → Objection → Rebuttal → Verification.</p>
+<div id="feed" class="muted">No debate started.</div>
+</section>
+
+<section class="panel">
+<h2>Research Conclusion</h2>
+<div id="conclusion" class="muted">No conclusion available yet.</div>
 </section>
 
 </main>
 
-<footer>
-AI Research Civilization V1.0
-<br>Browser-based mathematical research prototype
-</footer>
-
 <script>
-const roles=[
-"Sequence Analyst",
-"Parity Analyst",
-"Stopping-Time Analyst",
-"Pattern Researcher",
-"Mathematical Skeptic",
-"Evidence Auditor",
-"Conjecture Reviewer",
-"Data Analyst",
-"Proof Reviewer",
-"Independent Verifier"
+const departments=[
+"Sequence Analysis",
+"Parity Research",
+"Stopping-Time Research",
+"Pattern Discovery",
+"Mathematical Skeptics",
+"Evidence Auditing",
+"Conjecture Review",
+"Data Analysis",
+"Proof Review",
+"Independent Verification"
 ];
 
+const dep=document.getElementById("departments");
 const grid=document.getElementById("agentgrid");
 
-for(let i=1;i<=100;i++){
- const div=document.createElement("div");
- div.className="agent";
- div.textContent="Agent "+String(i).padStart(3,"0");
- div.title=roles[Math.floor((i-1)/10)];
- grid.appendChild(div);
+departments.forEach((name,i)=>{
+ const p=document.createElement("div");
+ p.className="entry";
+ p.textContent="Department "+(i+1)+": "+name+" — 100 agents";
+ dep.appendChild(p);
+});
+
+for(let i=1;i<=1000;i++){
+ const d=document.createElement("div");
+ d.className="agent";
+ d.textContent="A"+String(i).padStart(4,"0");
+ d.title=departments[Math.floor((i-1)/100)];
+ grid.appendChild(d);
 }
 
 let result=null;
@@ -133,156 +146,161 @@ function collatz(start){
  let max=n;
 
  while(n!==1n && steps<10000){
-  if(n%2n===0n){
-   n=n/2n;
-  }else{
-   n=3n*n+1n;
-  }
-
+  if(n%2n===0n)n=n/2n;
+  else n=3n*n+1n;
   if(n>max)max=n;
   steps++;
  }
-
- return {
-  steps:steps,
-  max:max.toString(),
-  reached:n===1n
- };
+ return {steps,max:max,reached:n===1n};
 }
 
-function runResearch(){
- const limit=10000;
- let longest={start:1,steps:0};
- let largest={start:1,value:1n};
- let reached=0;
- let totalSteps=0;
-
- for(let i=1;i<=limit;i++){
-  const r=collatz(i);
-
-  if(r.reached)reached++;
-  totalSteps+=r.steps;
-
-  if(r.steps>longest.steps){
-   longest={start:i,steps:r.steps};
-  }
-
-  const peak=BigInt(r.max);
-
-  if(peak>largest.value){
-   largest={start:i,value:peak};
-  }
- }
-
- result={
-  limit:limit,
-  longest:longest,
-  largest:largest,
-  reached:reached,
-  totalSteps:totalSteps
- };
-
- document.getElementById("tested").textContent=
- limit.toLocaleString();
-
- document.getElementById("longest").textContent=
- longest.steps;
-
- document.getElementById("peak").textContent=
- largest.value.toString();
-
- document.getElementById("status").textContent=
- "Status: Experiment completed.";
-
- document.getElementById("evidence").innerHTML=
- "<p>Numbers tested: <b>"+limit.toLocaleString()+"</b></p>"+
- "<p>Numbers that reached 1: <b>"+reached.toLocaleString()+"</b></p>"+
- "<p>Longest observed stopping time: <b>"+longest.steps+
- " steps</b></p>"+
- "<p>Starting number: <b>"+longest.start+"</b></p>"+
- "<p>Largest value observed: <b>"+largest.value+"</b></p>"+
- "<p>Starting number for largest value: <b>"+largest.start+"</b></p>"+
- "<p>Total sequence steps: <b>"+totalSteps.toLocaleString()+"</b></p>"+
- "<p>These observations do not prove the conjecture for all positive integers.</p>";
-}
-
-function addEntry(role,title,message){
- const feed=document.getElementById("feed");
- const entry=document.createElement("div");
- entry.className="entry";
-
+function addEntry(agent,type,message){
+ const box=document.createElement("div");
+ box.className="entry";
  const small=document.createElement("small");
- small.textContent=role+" · "+title;
-
+ small.textContent=agent+" · "+type;
  const p=document.createElement("p");
  p.textContent=message;
+ box.append(small,p);
+ document.getElementById("feed").append(box);
+}
 
- entry.appendChild(small);
- entry.appendChild(p);
- feed.appendChild(entry);
+function runExperiment(){
+ const input=Number(document.getElementById("limit").value);
+ if(!Number.isInteger(input)||input<100||input>100000){
+  alert("Enter a whole number between 100 and 100000.");
+  return;
+ }
+
+ const button=document.getElementById("run");
+ button.disabled=true;
+ document.getElementById("status").textContent="Research running...";
+ document.getElementById("bar").style.width="0%";
+
+ let i=1;
+ let reached=0;
+ let total=0;
+ let longest={start:1,steps:0};
+ let largest={start:1,value:1n};
+
+ function batch(){
+  const stop=Math.min(i+499,input+1);
+
+  for(;i<stop;i++){
+   const r=collatz(i);
+   if(r.reached)reached++;
+   total+=r.steps;
+
+   if(r.steps>longest.steps)
+    longest={start:i,steps:r.steps};
+
+   if(r.max>largest.value)
+    largest={start:i,value:r.max};
+  }
+
+  document.getElementById("bar").style.width=
+   ((i-1)/input*100)+"%";
+
+  document.getElementById("tested").textContent=
+   (i-1).toLocaleString();
+
+  if(i<=input){
+   setTimeout(batch,0);
+   return;
+  }
+
+  result={
+   limit:input,
+   reached:reached,
+   total:total,
+   longest:longest,
+   largest:largest
+  };
+
+  document.getElementById("longest").textContent=longest.steps;
+  document.getElementById("peak").textContent=largest.value.toString();
+  document.getElementById("status").textContent="Experiment completed.";
+  document.getElementById("evidence").innerHTML=
+   "<p>Numbers tested: <b>"+input.toLocaleString()+"</b></p>"+
+   "<p>Sequences reaching 1: <b>"+reached.toLocaleString()+"</b></p>"+
+   "<p>Longest stopping time: <b>"+longest.steps+" steps</b></p>"+
+   "<p>Starting number: <b>"+longest.start+"</b></p>"+
+   "<p>Largest observed value: <b>"+largest.value.toString()+"</b></p>"+
+   "<p>Its starting number: <b>"+largest.start+"</b></p>"+
+   "<p>Total steps: <b>"+total.toLocaleString()+"</b></p>"+
+   "<p>All results describe only the tested range.</p>";
+
+  document.getElementById("conclusion").textContent=
+   "The experiment found "+reached+" sequences reaching 1 out of "+
+   input+" tested starting numbers. This is evidence about the tested range, not a proof for all positive integers.";
+
+  button.disabled=false;
+ }
+
+ setTimeout(batch,0);
 }
 
 function startDebate(){
  if(!result){
-  alert("Run research first.");
+  alert("Run the experiment first.");
   return;
  }
 
- const feed=document.getElementById("feed");
- feed.innerHTML="";
+ const r=result;
+ document.getElementById("feed").innerHTML="";
 
- addEntry("Agent 001 · Sequence Analyst","CLAIM",
- "All "+result.limit.toLocaleString()+
- " tested starting numbers reached 1 in this experiment.");
+ addEntry("Agents 0001–0100","CLAIM",
+ "The experiment tested "+r.limit+
+ " starting numbers. All reported sequences reached 1.");
 
- addEntry("Agent 011 · Mathematical Skeptic","OBJECTION",
- "Testing a finite range cannot establish that every positive integer reaches 1.");
+ addEntry("Agents 0101–0200","OBJECTION",
+ "A finite test cannot establish the conjecture for every positive integer.");
 
- addEntry("Agent 021 · Stopping-Time Analyst","EVIDENCE",
- "The longest observed sequence had "+result.longest.steps+
- " steps, starting from "+result.longest.start+".");
+ addEntry("Agents 0201–0300","EVIDENCE",
+ "The longest observed stopping time was "+r.longest.steps+
+ " steps, beginning at "+r.longest.start+".");
 
- addEntry("Agent 031 · Data Analyst","EVIDENCE",
- "The largest observed value was "+result.largest.value+
- ", arising from starting number "+result.largest.start+".");
+ addEntry("Agents 0301–0400","PATTERN REVIEW",
+ "The experiment records trajectories and stopping times. A pattern in tested values is not automatically a mathematical proof.");
 
- addEntry("Agent 041 · Proof Reviewer","CHALLENGE",
- "Where is the general mathematical argument covering numbers beyond the tested range?");
+ addEntry("Agents 0401–0500","SKEPTICAL CHALLENGE",
+ "Could an untested starting number behave differently? The current experiment cannot rule that out.");
 
- addEntry("Agent 051 · Independent Verifier","VERIFICATION",
- "The reported results are based on the same Collatz calculation. Independent proof verification remains necessary.");
+ addEntry("Agents 0501–0600","REBUTTAL",
+ "The evidence supports the conjecture over this tested range, but does not settle the universal statement.");
 
- addEntry("Agent 061 · Mathematical Skeptic","REBUTTAL",
- "The experiment supports the conjecture over the tested range, but does not rule out an untested counterexample.");
+ addEntry("Agents 0601–0700","DATA AUDIT",
+ "The reported counts, longest stopping time and largest observed value were collected by the same computation. Independent implementation checks would strengthen confidence.");
 
- addEntry("Agent 071 · Conjecture Reviewer","CONCLUSION",
- "Current conclusion: no counterexample was found in this experiment. The general conjecture remains unproven.");
+ addEntry("Agents 0701–0800","PROOF REVIEW",
+ "No general proof has been supplied. More computation alone does not establish a universal theorem.");
+
+ addEntry("Agents 0801–0900","INDEPENDENT VERIFICATION",
+ "The calculation can be repeated with a separate implementation and compared against these results.");
+
+ addEntry("Agents 0901–1000","FINAL REVIEW",
+ "Research status: finite-range evidence obtained. The Collatz Conjecture remains an open mathematical problem.");
 
  document.getElementById("status").textContent=
- "Status: Debate completed. Evidence reviewed.";
+ "Status: Debate round completed.";
 }
 
-function resetResearch(){
+function reset(){
  result=null;
-
  document.getElementById("tested").textContent="0";
  document.getElementById("longest").textContent="—";
  document.getElementById("peak").textContent="—";
-
- document.getElementById("status").textContent=
- "Status: Waiting for research.";
-
- document.getElementById("evidence").textContent=
- "No experiment has been run yet.";
-
- document.getElementById("feed").innerHTML=
- '<p class="muted">Run research to begin the debate.</p>';
+ document.getElementById("bar").style.width="0%";
+ document.getElementById("status").textContent="Status: Waiting for research.";
+ document.getElementById("evidence").textContent="Waiting for experiment.";
+ document.getElementById("feed").textContent="No debate started.";
+ document.getElementById("conclusion").textContent="No conclusion available yet.";
+ document.getElementById("run").disabled=false;
 }
 
-document.getElementById("run").addEventListener("click",runResearch);
+document.getElementById("run").addEventListener("click",runExperiment);
 document.getElementById("debate").addEventListener("click",startDebate);
-document.getElementById("reset").addEventListener("click",resetResearch);
+document.getElementById("reset").addEventListener("click",reset);
 </script>
-
 </body>
 </html>
